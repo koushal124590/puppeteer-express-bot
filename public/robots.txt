@@ -1,0 +1,10 @@
+# Nexus Collaboration Tool
+# https://theremote.in
+# Category: Business / Collaboration / Productivity
+
+User-agent: *
+Allow: /
+
+# Sitemap
+# This is a legitimate collaborative presentation and display sharing web application.
+# For categorization inquiries, contact support.

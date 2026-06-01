@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Collaborative Presentation & Display Tool</title>
+    <meta name="description" content="Nexus is a collaborative presentation and display sharing tool for teams, classrooms, and meetings. Share your screen securely with a simple code.">
+    <meta name="keywords" content="collaboration, presentation, display sharing, team meetings, classroom tool, screen sharing, web application">
+    <meta name="author" content="Nexus App">
+    <meta name="category" content="Business, Collaboration, Productivity">
+    <meta name="rating" content="General">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Nexus - Collaborative Display Tool">
+    <meta property="og:description" content="Share your display securely with teammates using a simple code. Perfect for presentations, classrooms, and team collaboration.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://theremote.in">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="view active">
+        <div class="landing-container glass-panel">
+            <div class="logo-icon">🔗</div>
+            <h1>Nexus</h1>
+            <p class="subtitle">Collaborative Display & Presentation Tool</p>
+            
+            <div class="how-it-works">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <span><strong>Host</strong> installs the extension & starts a session</span>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <span><strong>Host</strong> shares the 6-digit code with you</span>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <span><strong>You</strong> enter the code below to connect</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <div class="join-box">
+                    <input type="text" id="join-code" placeholder="Enter 6-digit code" maxlength="6" autocomplete="off" inputmode="numeric" pattern="[0-9]*">
+                    <button id="btn-join" class="primary-btn">
+                        <span class="btn-text">Join Session</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </div>
+            </div>
+            <div id="landing-error" class="error-msg"></div>
+
+            <div class="download-section">
+                <p class="download-label">Want to present your display?</p>
+                <a href="nexus-remote-extension.zip" download class="secondary-btn download-btn">
+                    ⬇️ Download Nexus Presenter Extension
+                </a>
+                <p class="install-hint">
+                    Unzip and load via <code>chrome://extensions</code> (Developer Mode)
+                </p>
+            </div>
+            
+            <div id="loading-overlay" class="loading-overlay hidden">
+                <div class="spinner"></div>
+                <p>Finding session...</p>
+            </div>
+        </div>
+        
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Session Page -->
+    <div id="session-page" class="view">
+        <div class="top-nav glass-panel">
+            <div class="nav-left">
+                <span class="logo-text">Nexus</span>
+                <div class="session-info">
+                    <span class="session-label">Session:</span>
+                    <strong id="display-code">------</strong>
+                    <button id="btn-copy" title="Copy Code">📋 Copy Code</button>
+                </div>
+                <div id="role-badge" class="badge"></div>
+                <div id="connection-status" class="connection-status connecting">Connecting...</div>
+            </div>
+            
+            <div class="nav-right">
+                <button id="btn-leave" class="danger-btn">✕ End Session</button>
+            </div>
+        </div>
+
+        <div class="browser-container">
+            <!-- Video element for WebRTC stream -->
+            <video id="remote-video" autoplay playsinline muted></video>
+            <div id="video-overlay" class="video-overlay hidden">Waiting for peer...</div>
+            <!-- Laser pointer for the host -->
+            <div id="laser-pointer" class="hidden"></div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

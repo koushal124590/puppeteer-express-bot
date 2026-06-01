@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Nexus</h2>
+    <p class="subtitle">Share this tab with anyone</p>
+    
+    <div id="setup-section">
+      <label class="input-label">Set your access code:</label>
+      <div class="code-input-box">
+        <input type="text" id="custom-code" placeholder="e.g. 123456" maxlength="6" autocomplete="off" inputmode="numeric">
+      </div>
+      <p class="input-hint">Enter a 6-digit code that you'll share with the viewer. Leave blank for a random code.</p>
+      <button id="btn-share" class="primary-btn">🚀 Start Session</button>
+    </div>
+
+    <button id="btn-stop" class="danger-btn hidden">✕ Stop Session</button>
+    
+    <div id="code-container" class="hidden">
+      <p class="code-label">Share this code with the viewer:</p>
+      <div class="code-display">
+        <h1 id="display-code">------</h1>
+        <button id="btn-copy-code" class="copy-btn" title="Copy code">📋</button>
+      </div>
+      <p class="code-hint">Viewer goes to <strong>remote-13595.web.app</strong> and enters this code</p>
+      <div class="share-link-box">
+        <p class="share-label">Or share this direct link:</p>
+        <div class="link-row">
+          <input type="text" id="share-link" readonly>
+          <button id="btn-copy-link" class="copy-btn" title="Copy link">📋</button>
+        </div>
+      </div>
+    </div>
+    
+    <div id="error-msg" class="error"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
